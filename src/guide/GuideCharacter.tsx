@@ -2,7 +2,7 @@
 
 import React from 'react';
 
-export type CharacterType = 'tata' | 'cooky';
+export type CharacterType = 'tata' | 'cooky' | 'jandy';
 export type PoseIndex = 0 | 1 | 2 | 3;
 
 type GuideCharacterProps = {
@@ -13,7 +13,7 @@ type GuideCharacterProps = {
 };
 
 /**
- * Componente puro que renderiza el sprite animado/estático de TATA o COOKY
+ * Componente puro que renderiza el sprite animado/estático de TATA, COOKY o JANDY
  * según la pose (0 = En espera, 1 = Saludando, 2 = Explicando, 3 = Dando una pista).
  * Utiliza CSS Sprites pixelated de alta fidelidad directamente desde los PNG RGBA.
  */
