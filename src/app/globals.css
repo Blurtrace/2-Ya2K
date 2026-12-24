@@ -70,3 +70,163 @@
   transform: rotateY(180deg);
 }
 
+
+/* ================= NAVIDAD: THE FALLING STAR ================= */
+.star-actor {
+  transition: transform 1.6s steps(24);
+}
+
+.star-actor-surprise {
+  animation: starSurprise 0.5s steps(4) 3;
+}
+
+.star-actor-walk {
+  animation: starWalk 0.4s steps(2) 4;
+}
+
+.star-actor-dizzy {
+  animation: starDizzy 1.2s steps(6) infinite;
+  transform-origin: 50% 85%;
+}
+
+@keyframes starSurprise {
+  50% { transform: translateY(-14px); }
+}
+
+@keyframes starWalk {
+  25% { transform: translateY(-4px) rotate(-4deg); }
+  75% { transform: translateY(-4px) rotate(4deg); }
+}
+
+@keyframes starDizzy {
+  25% { transform: rotate(-7deg); }
+  75% { transform: rotate(7deg); }
+}
+
+.fallen-star-rising {
+  transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.fallen-star-body {
+  animation: starPulse 1.8s ease-in-out infinite;
+}
+
+.fallen-star:hover .fallen-star-body,
+.fallen-star:focus-visible .fallen-star-body {
+  filter: brightness(1.15);
+}
+
+.fallen-star:active .fallen-star-body {
+  animation: none;
+  transform: scale(0.88);
+}
+
+.fallen-star:focus-visible {
+  outline: 2px dotted var(--highlight-3d);
+  outline-offset: 2px;
+}
+
+.fallen-star-rising .fallen-star-body {
+  animation: starIgnite 1.6s steps(8) 1, starPulse 1.8s ease-in-out 1.6s infinite;
+}
+
+/* Marco punteado: indica que se puede pulsar */
+.fallen-star-ring {
+  position: absolute;
+  inset: -4px;
+  border: 2px dotted #fff8b0;
+  animation: starRing 1.8s steps(6) infinite;
+}
+
+.fallen-star-spark {
+  position: absolute;
+  top: calc(50% - 2px);
+  left: calc(50% - 2px);
+  width: 4px;
+  height: 4px;
+  background: #fff8b0;
+  animation: starSpark 2.4s linear infinite;
+}
+
+.fallen-star-rising .fallen-star-spark {
+  background: #ffffff;
+  animation-duration: 0.9s;
+}
+
+@keyframes starPulse {
+  50% { transform: scale(1.1); filter: brightness(1.2); }
+}
+
+@keyframes starIgnite {
+  40% { transform: scale(1.7) rotate(180deg); filter: brightness(1.5); }
+  100% { transform: scale(1) rotate(360deg); }
+}
+
+@keyframes starRing {
+  0% { transform: scale(0.95); opacity: 0.9; }
+  100% { transform: scale(1.25); opacity: 0; }
+}
+
+@keyframes starSpark {
+  0% { transform: rotate(var(--spark-angle)) translateX(22px); opacity: 0; }
+  30% { opacity: 1; }
+  100% { transform: rotate(var(--spark-angle)) translateX(52px); opacity: 0; }
+}
+
+.christmas-night {
+  background: #04041c;
+  opacity: 0.82;
+  animation: christmasFade 1s steps(8);
+}
+
+/* El árbol crece desde la base cuando la estrella ya está en camino */
+.christmas-tree-grow {
+  animation: treeGrow 1.6s steps(20) 1.2s backwards;
+}
+
+.christmas-message {
+  animation: christmasFade 1.1s ease-out;
+}
+
+.tree-light {
+  animation: treeLight 2s steps(2) infinite;
+}
+
+@keyframes christmasFade {
+  from { opacity: 0; }
+}
+
+@keyframes treeGrow {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes treeLight {
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-actor,
+  .fallen-star-rising {
+    transition: none;
+  }
+
+  .star-actor > *,
+  .fallen-star-body,
+  .fallen-star-rising .fallen-star-body,
+  .tree-light {
+    animation: none;
+  }
+
+  .fallen-star-ring {
+    animation: none;
+  }
+
+  .fallen-star-spark {
+    display: none;
+  }
+
+  .christmas-tree-grow {
+    animation: christmasFade 0.8s ease-out;
+  }
+}
