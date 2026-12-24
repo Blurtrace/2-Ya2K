@@ -1,6 +1,11 @@
 import { Desktop } from '@/os/Desktop';
+import { ChristmasProvider } from '@/christmas/ChristmasContext';
 
 export default function HomePage() {
-  return <Desktop />;
+  return (
+    <ChristmasProvider>
+      <Desktop />
+    </ChristmasProvider>
+  );
 }
 
