@@ -5,7 +5,8 @@ import Image from 'next/image';
 import { useOs } from '@/os/state/OsContext';
 import { useT } from '@/i18n/I18nContext';
 
-const PINBALL_URL = 'https://alula.github.io/SpaceCadetPinball/';
+// Dirección final por HTTPS: la de GitHub Pages redirige a http y el navegador la bloquea
+const PINBALL_URL = 'https://pinball.alula.me/';
 
 /**
  * Componente de 3D Pinball: Space Cadet para ECOS 98.
