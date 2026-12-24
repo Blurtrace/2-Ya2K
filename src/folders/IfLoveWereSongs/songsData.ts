@@ -283,4 +283,36 @@ export const SONGS_DATA: Song[] = [
     dedication_en:
       'Though Héctor sings of uncertainty about what the other person feels, I want to show you that even when the future brings uncertainty and we do not know what lies ahead, what I am entirely certain of is how deeply I love you, how radiant you are in my eyes (reflected in the second part of the song), and all the places in this world I want to take you',
   },
+  {
+    id: '18',
+    trackNumber: 18,
+    title: 'Bésame',
+    artist: 'Camila',
+    spotifyId: '4LjyEL2sAQU7QZPC6GuTf6',
+    spotifyUrl: 'https://open.spotify.com/intl-es/track/4LjyEL2sAQU7QZPC6GuTf6',
+    coverUrl: '/songs/covers/18-besame.jpg',
+    audioUrl: '/api/songs/audio/18',
+    dedication:
+      'Que besarnos siempre sea un acto de amor, que sea la forma más vulgar en la que le demostremos a todos que somos el uno para el otro. Porque para nosotros nunca está de más darnos un beso, apasionado, lento, picos, con gloss o sin gloss.',
+    dedication_es:
+      'Que besarnos siempre sea un acto de amor, que sea la forma más vulgar en la que le demostremos a todos que somos el uno para el otro. Porque para nosotros nunca está de más darnos un beso, apasionado, lento, picos, con gloss o sin gloss.',
+    dedication_en:
+      'May kissing always be an act of love between us, the most shameless way of showing everyone that we are made for each other. Because for us one more kiss is never too much: passionate, slow, little pecks, with gloss or without gloss.',
+  },
+  {
+    id: '19',
+    trackNumber: 19,
+    title: 'Es por ti',
+    artist: 'Juanes',
+    spotifyId: '3b1IQflSLrgzYQPGFzI9cl',
+    spotifyUrl: 'https://open.spotify.com/intl-es/track/3b1IQflSLrgzYQPGFzI9cl',
+    coverUrl: '/songs/covers/19-es-por-ti.jpg',
+    audioUrl: '/api/songs/audio/19',
+    dedication:
+      'Tómame, Ámame, Bésame, que por ti siempre haré lo posible por hacerte feliz, eres quién más me hace feliz, porque por ti quiero ser mejor, porque tu eres quién me motiva.',
+    dedication_es:
+      'Tómame, Ámame, Bésame, que por ti siempre haré lo posible por hacerte feliz, eres quién más me hace feliz, porque por ti quiero ser mejor, porque tu eres quién me motiva.',
+    dedication_en:
+      'Take me, love me, kiss me, because I will always do everything I can to make you happy. You are the one who makes me happiest; for you I want to be better, because you are the one who motivates me.',
+  },
 ];

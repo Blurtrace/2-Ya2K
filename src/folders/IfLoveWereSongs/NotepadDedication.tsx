@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { type Song, getSongDedication } from './songsData';
+import { SONGS_DATA, type Song, getSongDedication } from './songsData';
 import { useT } from '@/i18n/I18nContext';
 
 type NotepadDedicationProps = {
@@ -67,7 +67,7 @@ export const NotepadDedication = ({ song }: NotepadDedicationProps) => {
         {song && (
           <div className="mt-3 pt-2 border-t border-dashed border-gray-300 flex items-center justify-between">
             <span className="text-[10px] text-gray-500 font-sans">
-              {t('songs.trackOf', { track: song.trackNumber })}
+              {t('songs.trackOf', { track: song.trackNumber, total: SONGS_DATA.length })}
             </span>
             <a
               href={song.spotifyUrl}

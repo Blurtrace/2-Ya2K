@@ -54,7 +54,7 @@ ECOS funciona como un **entorno de escritorio completo (Web Desktop OS)** ejecut
   - 🃏 **Solitario (Solitaire Klondike):** Motor completo de juego de cartas, robo de 1 o 3 cartas, deshacer movimientos y la clásica animación final de cascada de cartas rebotando en el tapete verde.
 - 🎵 **If love were songs (Reproductor de Música Retro):**
   - Interfaz estilo reproductor multimedia vintage y estuche de CD (Jewel Case).
-  - 17 canciones seleccionadas y dedicadas con streaming optimizado mediante HTTP Range Requests (códigos 206/307) servidas desde la red CDN.
+  - 19 canciones seleccionadas y dedicadas con streaming optimizado mediante HTTP Range Requests (códigos 206/307) servidas desde la red CDN.
   - Visualizador de ecualizador gráfico animado, notas de dedicatoria en formato Notepad y desbloqueo de canciones.
 - 🎫 **Voucher Validator (Cupones y Sorpresas):**
   - Tarjeta de regalo virtual con diseño vino/burdeos de doble faz.

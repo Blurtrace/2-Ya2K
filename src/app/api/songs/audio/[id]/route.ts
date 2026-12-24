@@ -38,6 +38,10 @@ const AUDIO_FILES_MAP: Record<string, string> = {
   '16-beso-jose-log': '16-beso-jose-log.mp3',
   '17': '17-ah-ah-o-no.mp3',
   '17-ah-ah-o-no': '17-ah-ah-o-no.mp3',
+  '18': '18-besame.mp3',
+  '18-besame': '18-besame.mp3',
+  '19': '19-es-por-ti.mp3',
+  '19-es-por-ti': '19-es-por-ti.mp3',
 };
 
 export async function GET(

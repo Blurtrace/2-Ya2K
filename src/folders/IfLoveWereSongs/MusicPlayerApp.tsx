@@ -169,7 +169,7 @@ export const MusicPlayerApp = () => {
     // Canciones que todavía no se han descubierto
     const remainingSongs = SONGS_DATA.filter((s) => !discoveredIds.includes(s.id));
 
-    // Si ya se descubrieron todas (17/17)
+    // Si ya se descubrieron todas
     if (remainingSongs.length === 0) {
       setViewMode('collection');
       return;
@@ -189,7 +189,7 @@ export const MusicPlayerApp = () => {
       setCurrentSong(chosenSong);
       setIsDiscovering(false);
 
-      // Si era la última canción (17 de 17)
+      // Si era la última canción
       if (nextDiscovered.length === SONGS_DATA.length) {
         setShowCelebration(true);
       }
@@ -501,7 +501,7 @@ export const MusicPlayerApp = () => {
 
         {/* Indicador de canciones desbloqueadas a la derecha */}
         <div className="ml-auto text-[10px] font-mono text-gray-700 pr-1 flex items-center gap-1">
-          <span>{allUnlocked ? t('songs.allComplete') : t('songs.discoveredCount', { count: discoveredIds.length })}</span>
+          <span>{allUnlocked ? t('songs.allComplete') : t('songs.discoveredCount', { count: discoveredIds.length, total: SONGS_DATA.length })}</span>
         </div>
       </div>
 
@@ -521,8 +521,8 @@ export const MusicPlayerApp = () => {
               <div className="flex items-center justify-between text-[10px] text-[#00AA00] uppercase">
                 <span>
                   {currentSong
-                    ? t('songs.trackN', { track: currentSong.trackNumber.toString().padStart(2, '0') })
-                    : 'PISTA --/17'}
+                    ? t('songs.trackN', { track: currentSong.trackNumber.toString().padStart(2, '0'), total: SONGS_DATA.length })
+                    : t('songs.trackN', { track: '--', total: SONGS_DATA.length })}
                 </span>
                 <span>
                   {formatTime(currentTime)} / {formatTime(duration)}
@@ -699,7 +699,7 @@ export const MusicPlayerApp = () => {
                 {t('songs.celebrationHeading')}
               </h4>
               <p className="text-[11px] text-gray-800 leading-normal">
-                {t('songs.celebrationDesc')}
+                {t('songs.celebrationDesc', { total: SONGS_DATA.length })}
               </p>
               <div className="flex justify-center gap-2 pt-2 border-t border-[#808080]">
                 <button

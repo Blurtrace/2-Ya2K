@@ -28,7 +28,7 @@ export const FullCollectionView = ({
           <span className="text-xl">💿</span>
           <div>
             <div className="text-[12px] font-bold text-black font-sans">
-              {t('songs.collectionBannerTitle')}
+              {t('songs.collectionBannerTitle', { total: SONGS_DATA.length })}
             </div>
             <div className="text-[11px] text-gray-700 italic">
               {t('songs.collectionBannerSubtitle')}
