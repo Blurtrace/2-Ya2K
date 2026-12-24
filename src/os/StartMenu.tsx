@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { folders } from '@/folders/registry';
 import { useOs } from './state/OsContext';
 import { useT } from '@/i18n/I18nContext';
+import { useChristmas } from '@/christmas/ChristmasContext';
 
 type StartMenuProps = {
   isOpen: boolean;
@@ -18,6 +19,7 @@ type StartMenuProps = {
 export const StartMenu = ({ isOpen }: StartMenuProps) => {
   const { dispatch } = useOs();
   const { lang, setLang, t } = useT();
+  const { star, dispatchStar } = useChristmas();
   const menuRef = useRef<HTMLDivElement>(null);
   const [showSettingsSubmenu, setShowSettingsSubmenu] = useState(false);
 
@@ -169,6 +171,25 @@ export const StartMenu = ({ isOpen }: StartMenuProps) => {
                 <span>{t('startMenu.english')}</span>
                 {lang === 'en' && <span>✓</span>}
               </button>
+
+              {/* Solo aparece tras descubrir la estrella, para no revelar la sorpresa */}
+              {star.discovered && (
+                <>
+                  <div className="px-2 py-1 mt-1 text-[#555] font-bold text-[10px] uppercase border-b border-[#808080] mb-1">
+                    {t('christmas.menuTitle')}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      dispatchStar({ type: 'START' });
+                      dispatch({ type: 'CLOSE_START' });
+                    }}
+                    className="w-full px-2 py-1 text-left hover:bg-[#000080] hover:text-white"
+                  >
+                    {t('christmas.replay')}
+                  </button>
+                </>
+              )}
             </div>
           )}
         </div>

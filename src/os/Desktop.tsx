@@ -129,6 +129,11 @@ const GuideAssistant = dynamic(
   { ssr: false }
 );
 
+const FallingStarEvent = dynamic(
+  () => import('@/christmas/FallingStarEvent').then((mod) => mod.FallingStarEvent),
+  { ssr: false }
+);
+
 /**
  * Componente principal del Escritorio de Windows 98 / ECOS.
  * Administra el fondo teal, los iconos en rejilla vertical, las ventanas abiertas,
@@ -322,6 +327,9 @@ export const Desktop = () => {
 
       {/* Asistente Guía Retro BT21 (TATA & COOKY) */}
       <GuideAssistant />
+
+      {/* Evento navideño: The Falling Star */}
+      <FallingStarEvent />
     </main>
   );
 };

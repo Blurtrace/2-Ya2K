@@ -5,6 +5,8 @@ import { useOs } from '@/os/state/OsContext';
 import { useT } from '@/i18n/I18nContext';
 import { GuideCharacter } from './GuideCharacter';
 import { GUIDE_STEPS } from './guideData';
+import { useChristmas } from '@/christmas/ChristmasContext';
+import { isStagePhase } from '@/christmas/starReducer';
 
 /**
  * Asistente de ECOS 98 con estética Windows 98 / Office Assistant (Clippy retro).
@@ -15,6 +17,7 @@ import { GUIDE_STEPS } from './guideData';
 export const GuideAssistant = () => {
   const { state, dispatch } = useOs();
   const { t } = useT();
+  const { star } = useChristmas();
 
   const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -68,7 +71,8 @@ export const GuideAssistant = () => {
     }
   };
 
-  if (!state.guideOpen) return null;
+  // Durante el evento navideño los guías actúan en el escenario
+  if (!state.guideOpen || isStagePhase(star.phase)) return null;
 
   // Mini-avatar flotante cuando está minimizado
   if (state.guideMinimized) {
