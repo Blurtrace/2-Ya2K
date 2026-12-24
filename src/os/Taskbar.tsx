@@ -6,6 +6,7 @@ import { useOs } from './state/OsContext';
 import { findFolderById } from '@/folders/registry';
 import { useClock } from './hooks/useClock';
 import { useT } from '@/i18n/I18nContext';
+import { TaskbarSnow } from '@/christmas/TaskbarSnow';
 
 /**
  * Barra de tareas fija en la parte inferior del escritorio.
@@ -153,6 +154,8 @@ export const Taskbar = () => {
           {clockText || '--:--'}
         </span>
       </div>
+
+      <TaskbarSnow />
     </footer>
   );
 };
