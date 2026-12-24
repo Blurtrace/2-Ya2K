@@ -20,16 +20,21 @@ export type StarState = {
   hydrated: boolean; // Ya se leyó el progreso guardado
   seen: boolean; // La estrella ya cayó alguna vez
   discovered: boolean; // El mensaje ya se mostró alguna vez
+  fallen: number; // Regalos que ya cayeron del árbol
+  opened: number[]; // Índices de los regalos abiertos
 };
 
 export type StarAction =
-  | { type: 'HYDRATE'; seen: boolean; discovered: boolean }
+  | { type: 'HYDRATE'; seen: boolean; discovered: boolean; fallen?: number; opened?: number[] }
   | { type: 'START' }
   | { type: 'ADVANCE'; from: StarPhase }
   | { type: 'NEXT_LINE'; from: number }
-  | { type: 'SKIP' };
+  | { type: 'SKIP' }
+  | { type: 'SHAKE'; from: number }
+  | { type: 'OPEN_GIFT'; index: number };
 
 export const DIALOGUE_LENGTH = 4;
+export const GIFT_COUNT = 6;
 
 export const initialStarState: StarState = {
   phase: 'idle',
@@ -37,6 +42,8 @@ export const initialStarState: StarState = {
   hydrated: false,
   seen: false,
   discovered: false,
+  fallen: 0,
+  opened: [],
 };
 
 const NEXT_PHASE: Partial<Record<StarPhase, StarPhase>> = {
@@ -60,7 +67,14 @@ export const starReducer = (state: StarState, action: StarAction): StarState => 
   switch (action.type) {
     case 'HYDRATE': {
       if (state.hydrated) return state;
-      const next = { ...state, hydrated: true, seen: action.seen, discovered: action.discovered };
+      const next = {
+        ...state,
+        hydrated: true,
+        seen: action.seen,
+        discovered: action.discovered,
+        fallen: action.fallen ?? 0,
+        opened: action.opened ?? [],
+      };
       if (state.phase !== 'idle') return next;
       if (action.discovered) return { ...next, phase: 'completed' };
       if (action.seen) return { ...next, phase: 'star_discovered' };
@@ -69,7 +83,7 @@ export const starReducer = (state: StarState, action: StarAction): StarState => 
 
     case 'START':
       return state.phase === 'idle' || state.phase === 'completed' || state.phase === 'star_discovered'
-        ? enterPhase(state, 'space_transition')
+        ? { ...enterPhase(state, 'space_transition'), fallen: 0, opened: [] } // Repetir apaga el árbol otra vez
         : state;
 
     case 'ADVANCE': {
@@ -89,6 +103,21 @@ export const starReducer = (state: StarState, action: StarAction): StarState => 
       if (state.phase === 'christmas_reveal') return enterPhase(state, 'message_visible');
       return state;
     }
+
+    case 'SHAKE':
+      return state.phase === 'completed' && state.fallen === action.from && state.fallen < GIFT_COUNT
+        ? { ...state, fallen: state.fallen + 1 }
+        : state;
+
+    // Los regalos solo se abren cuando ya cayeron todos
+    case 'OPEN_GIFT':
+      return state.phase === 'completed' &&
+        state.fallen >= GIFT_COUNT &&
+        action.index >= 0 &&
+        action.index < GIFT_COUNT &&
+        !state.opened.includes(action.index)
+        ? { ...state, opened: [...state.opened, action.index] }
+        : state;
 
     default:
       return state;

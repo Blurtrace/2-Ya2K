@@ -35,10 +35,10 @@ export const ChristmasProvider = ({ children }: { children: ReactNode }) => {
     };
   }, []);
 
-  const { hydrated, seen, discovered } = star;
+  const { hydrated, seen, discovered, fallen, opened } = star;
   useEffect(() => {
-    if (hydrated && (seen || discovered)) saveStarProgress({ seen, discovered });
-  }, [hydrated, seen, discovered]);
+    if (hydrated && (seen || discovered)) saveStarProgress({ seen, discovered, fallen, opened });
+  }, [hydrated, seen, discovered, fallen, opened]);
 
   const value = useMemo(() => ({ star, dispatchStar, inSeason }), [star, inSeason]);
   return <ChristmasContext.Provider value={value}>{children}</ChristmasContext.Provider>;

@@ -7,6 +7,7 @@ import { GuideCharacter } from './GuideCharacter';
 import { GUIDE_STEPS } from './guideData';
 import { useChristmas } from '@/christmas/ChristmasContext';
 import { isStagePhase } from '@/christmas/starReducer';
+import { useViewport } from '@/christmas/hooks';
 
 /**
  * Asistente de ECOS 98 con estética Windows 98 / Office Assistant (Clippy retro).
@@ -18,6 +19,7 @@ export const GuideAssistant = () => {
   const { state, dispatch } = useOs();
   const { t } = useT();
   const { star } = useChristmas();
+  const viewport = useViewport();
 
   const [position, setPosition] = useState<{ x: number; y: number } | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -76,6 +78,9 @@ export const GuideAssistant = () => {
 
   // Mini-avatar flotante cuando está minimizado
   if (state.guideMinimized) {
+    // En móvil taparía la estrella y el árbol; la guía sigue disponible en la bandeja e Inicio
+    const onStage = star.phase === 'star_discovered' || star.phase === 'completed';
+    if (onStage && (viewport?.width ?? 0) <= 768) return null;
     return (
       <div
         onClick={() => dispatch({ type: 'RESTORE_GUIDE' })}

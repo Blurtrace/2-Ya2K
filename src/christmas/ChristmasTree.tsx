@@ -67,9 +67,21 @@ const TREE_COLORS = {
   t: PALETTE.trunkDark,
 };
 
+type ChristmasTreeProps = {
+  height: number;
+  label: string;
+  /** De 0 (apagado) a 1 (todas las luces encendidas) */
+  power: number;
+};
+
 /** Árbol en píxeles; la copa queda libre para la estrella que cayó en ECOS. */
-export const ChristmasTree = ({ height, label }: { height: number; label: string }) => (
-  <div role="img" aria-label={label} className="christmas-tree relative" style={{ height, width: height * TREE_RATIO }}>
+export const ChristmasTree = ({ height, label, power }: ChristmasTreeProps) => (
+  <div
+    role="img"
+    aria-label={label}
+    className="christmas-tree relative"
+    style={{ height, width: height * TREE_RATIO, filter: `brightness(${0.6 + power * 0.4})` }}
+  >
     <PixelArt rows={TREE_PIXELS} colors={TREE_COLORS} className="absolute inset-0 w-full h-full" />
     <svg
       viewBox={`0 0 ${COLS} ${TREE_ROWS}`}
@@ -77,14 +89,19 @@ export const ChristmasTree = ({ height, label }: { height: number; label: string
       aria-hidden="true"
       className="absolute inset-0 w-full h-full"
     >
-      {LIGHTS.map((light, index) => (
-        <g key={`${light.x}-${light.y}`} className="tree-light" style={{ animationDelay: `${(index % 4) * -0.5}s` }}>
+      {LIGHTS.map((light, index) => {
+        // Orden salteado para que se enciendan repartidas por todo el árbol
+        const lit = (index * 7) % LIGHTS.length < Math.round(power * LIGHTS.length);
+        const color = lit ? light.color : PALETTE.lightOff;
+        return (
+        <g key={`${light.x}-${light.y}`} className={lit ? 'tree-light' : undefined} style={{ animationDelay: `${(index % 4) * -0.5}s` }}>
           <rect x={light.x - 1} y={light.y - 1} width={3} height={3} fill={PALETTE.outline} />
-          <rect x={light.x - 1} y={light.y} width={3} height={1} fill={light.color} />
-          <rect x={light.x} y={light.y - 1} width={1} height={3} fill={light.color} />
-          <rect x={light.x} y={light.y} width={1} height={1} fill={PALETTE.white} />
+          <rect x={light.x - 1} y={light.y} width={3} height={1} fill={color} />
+          <rect x={light.x} y={light.y - 1} width={1} height={3} fill={color} />
+          {lit && <rect x={light.x} y={light.y} width={1} height={1} fill={PALETTE.white} />}
         </g>
-      ))}
+        );
+      })}
     </svg>
   </div>
 );

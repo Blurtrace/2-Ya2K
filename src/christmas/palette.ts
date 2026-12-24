@@ -15,4 +15,6 @@ export const PALETTE = {
   red: '#E02020',
   blue: '#40A0FF',
   pink: '#FF80C0',
+  lilac: '#A080E0',
+  lightOff: '#4A5A4A',
 } as const;

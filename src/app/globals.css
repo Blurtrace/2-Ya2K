@@ -192,6 +192,53 @@
   animation: christmasFade 1s steps(8);
 }
 
+/* Sacudida del árbol y caída de los regalos */
+.christmas-tree-shake {
+  animation: treeShake 0.4s steps(8);
+  transform-origin: 50% 100%;
+}
+
+.shake-tree:focus-visible,
+.christmas-gift:focus-visible {
+  outline: 2px dotted var(--highlight-3d);
+}
+
+.christmas-gift-falling {
+  animation: giftFall 0.8s ease-in;
+}
+
+.christmas-gift-waiting {
+  animation: giftWait 2.4s steps(6) infinite;
+}
+
+.christmas-gift:hover:not(:disabled) {
+  filter: brightness(1.15);
+}
+
+.christmas-gift-dialog {
+  animation: christmasFade 0.5s ease-out;
+}
+
+@keyframes treeShake {
+  20% { transform: rotate(-4deg); }
+  40% { transform: rotate(4deg); }
+  60% { transform: rotate(-3deg); }
+  80% { transform: rotate(2deg); }
+}
+
+@keyframes giftFall {
+  0% { transform: translateY(var(--gift-drop)) rotate(-25deg); }
+  60% { transform: translateY(0) rotate(0); animation-timing-function: ease-out; }
+  78% { transform: translateY(-16px); animation-timing-function: ease-in; }
+  100% { transform: translateY(0); }
+}
+
+@keyframes giftWait {
+  85% { transform: translateY(0); }
+  92% { transform: translateY(-5px); }
+  100% { transform: translateY(0); }
+}
+
 /* El árbol crece desde la base cuando la estrella ya está en camino */
 .christmas-tree-grow {
   animation: treeGrow 1.6s steps(20) 1.2s backwards;
@@ -230,6 +277,9 @@
   .star-actor > *,
   .fallen-star-body,
   .fallen-star-rising .fallen-star-body,
+  .christmas-tree-shake,
+  .christmas-gift-falling,
+  .christmas-gift-waiting,
   .tree-light {
     animation: none;
   }

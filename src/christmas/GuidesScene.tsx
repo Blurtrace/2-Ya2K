@@ -66,7 +66,9 @@ export const SpeechBubble = ({ speakerX, stage, width, name, text, onNext, maxRi
 
   return (
     <div
-      className="absolute win-raised bg-tooltip-bg text-window-text p-2 pointer-events-auto"
+      className={`absolute win-raised bg-tooltip-bg text-window-text p-2 ${
+        onNext ? 'pointer-events-auto' : 'pointer-events-none'
+      }`}
       style={{ left, width: bubbleWidth, top: stage.ground - stage.actor.height - 4, transform: 'translateY(-100%)' }}
     >
       <p role="status" className="text-[12px] leading-snug m-0">

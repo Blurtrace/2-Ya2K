@@ -6,13 +6,15 @@ import { useOs } from '@/os/state/OsContext';
 import { useT } from '@/i18n/I18nContext';
 import { useChristmas } from './ChristmasContext';
 import { useReducedMotion, useViewport } from './hooks';
-import { isCinematic, isSkyPhase, isStagePhase, type StarPhase } from './starReducer';
+import { GIFT_COUNT, isCinematic, isSkyPhase, isStagePhase, type StarPhase } from './starReducer';
 import { getDesktopTree, getRevealLayout, getStage, overlaps, STAR_SIZE } from './stageLayout';
 import { StarSky } from './StarSky';
 import { Actor, GuidesScene, SpeechBubble } from './GuidesScene';
 import { FallenStar } from './FallenStar';
 import { ChristmasTree, TREE_RATIO } from './ChristmasTree';
 import { ChristmasMessage } from './ChristmasMessage';
+import { TreeScene } from './TreeScene';
+import { GiftDialog } from './GiftDialog';
 
 const CALM_MS = 20_000; // Calma necesaria antes de la caída automática
 const RETRY_MS = 3_000;
@@ -79,6 +81,22 @@ export const FallingStarEvent = () => {
     return () => clearTimeout(timer);
   }, [star.hydrated, dispatchStar]);
 
+  // Enlace para compartir: /?navidad inicia la escena mientras no se haya descubierto
+  const [fromLink, setFromLink] = useState(false);
+  useEffect(() => {
+    setFromLink(new URLSearchParams(window.location.search).has('navidad'));
+  }, []);
+  const startFromLink = fromLink && viewport !== null && star.hydrated && !star.discovered && phase !== 'completed';
+  const linkUsedRef = useRef(false);
+  useEffect(() => {
+    if (!startFromLink || linkUsedRef.current) return;
+    const timer = setTimeout(() => {
+      linkUsedRef.current = true;
+      dispatchStar({ type: 'START' });
+    }, 2500);
+    return () => clearTimeout(timer);
+  }, [startFromLink, dispatchStar]);
+
   // La guía se aparta al empezar para no tapar después la estrella ni su pista
   useEffect(() => {
     if (phase === 'space_transition') dispatch({ type: 'MINIMIZE_GUIDE' });
@@ -114,6 +132,28 @@ export const FallingStarEvent = () => {
     if (inCinematic) setCinematicZ(os.nextZ);
   }, [inCinematic, os.nextZ]);
 
+  // Con regalos pendientes, se minimizan una vez las ventanas que tapan el árbol
+  const [shakes, setShakes] = useState(0);
+  const [openGift, setOpenGift] = useState<number | null>(null);
+  const closeGift = useCallback(() => setOpenGift(null), []);
+  const countShake = useCallback(() => setShakes((count) => count + 1), []);
+  const clearedRef = useRef(false);
+  useEffect(() => {
+    if (phase !== 'completed') {
+      clearedRef.current = false;
+      return;
+    }
+    if (!viewport || clearedRef.current) return;
+    clearedRef.current = true;
+    if (star.opened.length >= GIFT_COUNT) return;
+    const spot = getDesktopTree(viewport.width, viewport.height, TREE_RATIO);
+    const treeWidth = spot.treeHeight * TREE_RATIO;
+    const treeRect = { x: spot.treeX - treeWidth / 2, y: spot.treeTop, width: treeWidth, height: spot.treeHeight };
+    os.windows
+      .filter((win) => !win.minimized && (viewport.width <= 768 || win.maximized || overlaps(treeRect, win)))
+      .forEach((win) => dispatch({ type: 'MINIMIZE', id: win.id }));
+  }, [phase, viewport, star.opened.length, os.windows, dispatch]);
+
   if (!viewport || phase === 'idle') return null;
 
   const { width, height } = viewport;
@@ -122,7 +162,8 @@ export const FallingStarEvent = () => {
   const revealing = phase === 'christmas_reveal' || phase === 'message_visible';
   // Tras el mensaje, el árbol se muda al escritorio y se queda allí en cada visita
   const settled = phase === 'completed';
-  const tree = settled ? getDesktopTree(width, height, TREE_RATIO) : reveal;
+  const desktopTree = getDesktopTree(width, height, TREE_RATIO);
+  const tree = settled ? desktopTree : reveal;
   const starScale = tree.treeHeight / 460;
   const landed = phase === 'star_impact' || phase === 'guides_reacting' || phase === 'star_discovered';
 
@@ -137,6 +178,7 @@ export const FallingStarEvent = () => {
   const blocksDesktop = isSkyPhase(phase) || revealing;
 
   return (
+    <>
     <div
       data-testid="falling-star"
       data-phase={phase}
@@ -200,8 +242,15 @@ export const FallingStarEvent = () => {
           className="christmas-tree-spot absolute"
           style={{ left: tree.treeX, top: tree.treeTop, transform: 'translateX(-50%)' }}
         >
-          <div className={revealing ? 'christmas-tree-grow' : undefined}>
-            <ChristmasTree height={tree.treeHeight} label={t('christmas.treeAlt')} />
+          <div
+            key={settled ? shakes : 0}
+            className={revealing ? 'christmas-tree-grow' : shakes > 0 ? 'christmas-tree-shake' : undefined}
+          >
+            <ChristmasTree
+              height={tree.treeHeight}
+              label={t(star.fallen >= GIFT_COUNT ? 'christmas.treeAlt' : 'christmas.treeOffAlt')}
+              power={star.fallen / GIFT_COUNT}
+            />
           </div>
         </div>
       )}
@@ -216,6 +265,20 @@ export const FallingStarEvent = () => {
           settled={settled}
           scale={revealing || settled ? Math.max(0.5, starScale) : 1}
           onDiscover={() => dispatchStar({ type: 'ADVANCE', from: 'star_discovered' })}
+        />
+      )}
+
+      {settled && (
+        <TreeScene
+          star={star}
+          dispatchStar={dispatchStar}
+          stage={stage}
+          tree={desktopTree}
+          treeRatio={TREE_RATIO}
+          width={width}
+          paused={openGift !== null}
+          onShake={countShake}
+          onOpenGift={setOpenGift}
         />
       )}
 
@@ -240,5 +303,8 @@ export const FallingStarEvent = () => {
         </button>
       )}
     </div>
+
+    {openGift !== null && <GiftDialog index={openGift} onClose={closeGift} />}
+    </>
   );
 };
