@@ -453,4 +453,21 @@ export const dictionaryEs: Record<string, string> = {
   'countdown.transitioning': '¡EFECTO 2000 ACTIVADO! 🎆\nDesbloqueando ECOS 98...',
   'countdown.welcome2000': '¡BIENVENIDA AL AÑO 2000, YACZURY! 💜',
   'countdown.switchLang': 'English',
+
+  // Navidad: The Falling Star
+  'christmas.line1': "¡¿QUÉ FUE ESO?!",
+  'christmas.line2': "¡Acaba de caer algo en ECOS!",
+  'christmas.line3': "Espera... ¡Creo que es una estrella!",
+  'christmas.line4': "¿Qué estará haciendo aquí? Deberías indagar más en esto.",
+  'christmas.hint': "Creo que esta estrella tiene algo que mostrarte...",
+  'christmas.starLabel': "Tocar la estrella",
+  'christmas.next': "Siguiente",
+  'christmas.skip': "Omitir ▶▶",
+  'christmas.continue': "Continuar",
+  'christmas.treeAlt': "Árbol de Navidad con luces de colores",
+  'christmas.messageTitle': "You are my favorite notification",
+  'christmas.messageText': "«No sé cómo explicarlo, pero de todas las cosas bonitas que me han pasado, coincidir contigo sigue siendo mi favorita.»",
+  'christmas.messageSignature': "— Jandy ❤️",
+  'christmas.menuTitle': "Navidad",
+  'christmas.replay': "Volver a ver la estrella",
 };

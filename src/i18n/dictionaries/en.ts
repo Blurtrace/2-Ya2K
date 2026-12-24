@@ -453,4 +453,21 @@ export const dictionaryEn: Record<string, string> = {
   'countdown.transitioning': 'Y2K EFFECT ACTIVATED! 🎆\nUnlocking ECOS 98...',
   'countdown.welcome2000': 'WELCOME TO THE YEAR 2000, YACZURY! 💜',
   'countdown.switchLang': 'Español',
+
+  // Navidad: The Falling Star
+  'christmas.line1': "WHAT WAS THAT?!",
+  'christmas.line2': "Something just fell into ECOS!",
+  'christmas.line3': "Wait... I think it's a star!",
+  'christmas.line4': "What could it be doing here? You should look into this.",
+  'christmas.hint': "I think this star has something to show you...",
+  'christmas.starLabel': "Touch the star",
+  'christmas.next': "Next",
+  'christmas.skip': "Skip ▶▶",
+  'christmas.continue': "Continue",
+  'christmas.treeAlt': "Christmas tree with colorful lights",
+  'christmas.messageTitle': "You are my favorite notification",
+  'christmas.messageText': "“I don’t know how to explain it, but of all the beautiful things that have happened to me, crossing paths with you is still my favorite.”",
+  'christmas.messageSignature': "— Jandy ❤️",
+  'christmas.menuTitle': "Christmas",
+  'christmas.replay': "Watch the star again",
 };
