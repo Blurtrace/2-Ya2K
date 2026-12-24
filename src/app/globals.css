@@ -103,6 +103,19 @@
   75% { transform: rotate(7deg); }
 }
 
+/* Mudanza del árbol y su estrella desde el mensaje hasta el escritorio */
+.christmas-tree-spot {
+  transition: left 1.2s steps(24), top 1.2s steps(24);
+}
+
+.christmas-tree {
+  transition: width 1.2s steps(24), height 1.2s steps(24);
+}
+
+.fallen-star-settled {
+  transition: transform 1.2s steps(24);
+}
+
 .fallen-star-rising {
   transition: transform 1.6s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -207,6 +220,9 @@
 
 @media (prefers-reduced-motion: reduce) {
   .star-actor,
+  .christmas-tree-spot,
+  .christmas-tree,
+  .fallen-star-settled,
   .fallen-star-rising {
     transition: none;
   }

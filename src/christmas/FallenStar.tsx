@@ -13,10 +13,13 @@ type FallenStarProps = {
   interactive: boolean;
   /** Copa del árbol: al definirla, la estrella se ilumina y viaja hasta allí */
   target?: { x: number; y: number };
+  /** Ya descansa en la copa del árbol fijo del escritorio */
+  settled?: boolean;
+  scale?: number;
   onDiscover: () => void;
 };
 
-export const FallenStar = ({ x, y, label, interactive, target, onDiscover }: FallenStarProps) => {
+export const FallenStar = ({ x, y, label, interactive, target, settled = false, scale = 1, onDiscover }: FallenStarProps) => {
   const position = target ?? { x, y };
   return (
     <button
@@ -30,11 +33,11 @@ export const FallenStar = ({ x, y, label, interactive, target, onDiscover }: Fal
       data-testid="fallen-star"
       className={`fallen-star absolute left-0 top-0 p-0 border-0 bg-transparent ${
         interactive ? 'pointer-events-auto cursor-pointer' : 'pointer-events-none'
-      } ${target ? 'fallen-star-rising' : ''}`}
+      } ${settled ? 'fallen-star-settled' : target ? 'fallen-star-rising' : ''}`}
       style={{
         width: STAR_SIZE,
         height: STAR_SIZE,
-        transform: `translate(${position.x - STAR_SIZE / 2}px, ${position.y - STAR_SIZE / 2}px)`,
+        transform: `translate(${position.x - STAR_SIZE / 2}px, ${position.y - STAR_SIZE / 2}px) scale(${scale})`,
       }}
     >
       {interactive && <span aria-hidden="true" className="fallen-star-ring" />}

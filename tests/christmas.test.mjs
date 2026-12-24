@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { initialStarState, starReducer, DIALOGUE_LENGTH } from '../src/christmas/starReducer.ts';
 import { isChristmasSeason } from '../src/christmas/season.ts';
 import { loadStarProgress, saveStarProgress } from '../src/christmas/starStorage.ts';
-import { getStage, getRevealLayout, STAR_SIZE } from '../src/christmas/stageLayout.ts';
+import { getStage, getRevealLayout, getDesktopTree, STAR_SIZE } from '../src/christmas/stageLayout.ts';
 import { dictionaryEs } from '../src/i18n/dictionaries/es.ts';
 import { dictionaryEn } from '../src/i18n/dictionaries/en.ts';
 
@@ -89,6 +89,10 @@ test('el escenario cabe en pantallas pequeñas y grandes', () => {
     assert.ok(stage.jandyX >= 0, `Jandy en ${w}x${h}`);
     assert.ok(stage.star.x + STAR_SIZE / 2 <= stage.tata.near, `estrella en ${w}x${h}`);
     assert.ok(stage.cooky.near + stage.actor.width <= w, `COOKY en ${w}x${h}`);
+    const ratio = 47 / 50;
+    const fixed = getDesktopTree(w, h, ratio);
+    const halfTree = (fixed.treeHeight * ratio) / 2;
+    assert.ok(fixed.treeTop > 0 && fixed.treeX - halfTree >= 0 && fixed.treeX + halfTree <= w, `árbol fijo en ${w}x${h}`);
     const reveal = getRevealLayout(w, h);
     assert.ok(reveal.treeTop > 0 && reveal.treeTop + reveal.treeHeight < h, `árbol en ${w}x${h}`);
   }

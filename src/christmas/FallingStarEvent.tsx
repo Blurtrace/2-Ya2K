@@ -7,11 +7,11 @@ import { useT } from '@/i18n/I18nContext';
 import { useChristmas } from './ChristmasContext';
 import { useReducedMotion, useViewport } from './hooks';
 import { isCinematic, isSkyPhase, isStagePhase, type StarPhase } from './starReducer';
-import { getRevealLayout, getStage, overlaps, STAR_SIZE } from './stageLayout';
+import { getDesktopTree, getRevealLayout, getStage, overlaps, STAR_SIZE } from './stageLayout';
 import { StarSky } from './StarSky';
 import { Actor, GuidesScene, SpeechBubble } from './GuidesScene';
 import { FallenStar } from './FallenStar';
-import { ChristmasTree } from './ChristmasTree';
+import { ChristmasTree, TREE_RATIO } from './ChristmasTree';
 import { ChristmasMessage } from './ChristmasMessage';
 
 const CALM_MS = 20_000; // Calma necesaria antes de la caída automática
@@ -114,12 +114,16 @@ export const FallingStarEvent = () => {
     if (inCinematic) setCinematicZ(os.nextZ);
   }, [inCinematic, os.nextZ]);
 
-  if (!viewport || phase === 'idle' || phase === 'completed') return null;
+  if (!viewport || phase === 'idle') return null;
 
   const { width, height } = viewport;
   const stage = getStage(width, height);
   const reveal = getRevealLayout(width, height);
   const revealing = phase === 'christmas_reveal' || phase === 'message_visible';
+  // Tras el mensaje, el árbol se muda al escritorio y se queda allí en cada visita
+  const settled = phase === 'completed';
+  const tree = settled ? getDesktopTree(width, height, TREE_RATIO) : reveal;
+  const starScale = tree.treeHeight / 460;
   const landed = phase === 'star_impact' || phase === 'guides_reacting' || phase === 'star_discovered';
 
   const starRect = {
@@ -129,7 +133,7 @@ export const FallingStarEvent = () => {
     height: STAR_SIZE,
   };
   const covered = visibleWindows.some((win) => compact || win.maximized || overlaps(starRect, win));
-  const elevated = isStagePhase(phase) || (covered && cinematicZ === os.nextZ);
+  const elevated = isStagePhase(phase) || (phase === 'star_discovered' && covered && cinematicZ === os.nextZ);
   const blocksDesktop = isSkyPhase(phase) || revealing;
 
   return (
@@ -188,27 +192,29 @@ export const FallingStarEvent = () => {
         />
       )}
 
-      {revealing && (
-        <>
-          <div aria-hidden="true" className="christmas-night absolute inset-0" />
-          <div
-            className="absolute"
-            style={{ left: reveal.treeX, top: reveal.treeTop, transform: 'translateX(-50%)' }}
-          >
-            <div className="christmas-tree-grow">
-              <ChristmasTree height={reveal.treeHeight} label={t('christmas.treeAlt')} />
-            </div>
+      {revealing && <div aria-hidden="true" className="christmas-night absolute inset-0" />}
+
+      {(revealing || settled) && (
+        <div
+          data-testid="christmas-tree"
+          className="christmas-tree-spot absolute"
+          style={{ left: tree.treeX, top: tree.treeTop, transform: 'translateX(-50%)' }}
+        >
+          <div className={revealing ? 'christmas-tree-grow' : undefined}>
+            <ChristmasTree height={tree.treeHeight} label={t('christmas.treeAlt')} />
           </div>
-        </>
+        </div>
       )}
 
-      {(landed || revealing) && (
+      {(landed || revealing || settled) && (
         <FallenStar
           x={stage.star.x}
           y={stage.star.y}
           label={t('christmas.starLabel')}
           interactive={phase === 'star_discovered'}
-          target={revealing ? { x: reveal.treeX, y: reveal.treeTop - 8 } : undefined}
+          target={revealing || settled ? { x: tree.treeX, y: tree.treeTop - 8 * starScale } : undefined}
+          settled={settled}
+          scale={revealing || settled ? Math.max(0.5, starScale) : 1}
           onDiscover={() => dispatchStar({ type: 'ADVANCE', from: 'star_discovered' })}
         />
       )}

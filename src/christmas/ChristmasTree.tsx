@@ -69,7 +69,7 @@ const TREE_COLORS = {
 
 /** Árbol en píxeles; la copa queda libre para la estrella que cayó en ECOS. */
 export const ChristmasTree = ({ height, label }: { height: number; label: string }) => (
-  <div role="img" aria-label={label} className="relative" style={{ height, width: height * TREE_RATIO }}>
+  <div role="img" aria-label={label} className="christmas-tree relative" style={{ height, width: height * TREE_RATIO }}>
     <PixelArt rows={TREE_PIXELS} colors={TREE_COLORS} className="absolute inset-0 w-full h-full" />
     <svg
       viewBox={`0 0 ${COLS} ${TREE_ROWS}`}

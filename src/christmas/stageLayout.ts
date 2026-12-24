@@ -41,5 +41,14 @@ export const getRevealLayout = (width: number, height: number) => {
   };
 };
 
+/** Lugar permanente del árbol: de pie sobre la barra de tareas, entre Paint y la guía. */
+export const getDesktopTree = (width: number, height: number, ratio: number) => {
+  const usable = height - TASKBAR_HEIGHT;
+  const compact = width <= 768;
+  const treeHeight = Math.round(compact ? Math.min(usable * 0.3, 190) : Math.min(usable * 0.45, 320));
+  const treeX = compact ? width - (treeHeight * ratio) / 2 - 8 : width * 0.54;
+  return { treeHeight, treeX: Math.round(treeX), treeTop: usable - treeHeight };
+};
+
 export const overlaps = (a: Rect, b: Rect): boolean =>
   a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
