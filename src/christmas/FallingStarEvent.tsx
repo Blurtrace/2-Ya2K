@@ -81,12 +81,12 @@ export const FallingStarEvent = () => {
     return () => clearTimeout(timer);
   }, [star.hydrated, dispatchStar]);
 
-  // Enlace para compartir: /?navidad inicia la escena mientras no se haya descubierto
+  // Enlace para compartir: /?navidad inicia la escena solo si la estrella aún no ha caído
   const [fromLink, setFromLink] = useState(false);
   useEffect(() => {
     setFromLink(new URLSearchParams(window.location.search).has('navidad'));
   }, []);
-  const startFromLink = fromLink && viewport !== null && star.hydrated && !star.discovered && phase !== 'completed';
+  const startFromLink = fromLink && viewport !== null && star.hydrated && phase === 'idle';
   const linkUsedRef = useRef(false);
   useEffect(() => {
     if (!startFromLink || linkUsedRef.current) return;
@@ -131,6 +131,12 @@ export const FallingStarEvent = () => {
   useEffect(() => {
     if (inCinematic) setCinematicZ(os.nextZ);
   }, [inCinematic, os.nextZ]);
+
+  // Jandy anuncia las canciones justo después de cerrar el mensaje
+  const [announce, setAnnounce] = useState(false);
+  useEffect(() => {
+    if (phase === 'message_visible') setAnnounce(true);
+  }, [phase]);
 
   // Con regalos pendientes, se minimizan una vez las ventanas que tapan el árbol
   const [shakes, setShakes] = useState(0);
@@ -277,6 +283,7 @@ export const FallingStarEvent = () => {
           treeRatio={TREE_RATIO}
           width={width}
           paused={openGift !== null}
+          announceSongs={announce}
           onShake={countShake}
           onOpenGift={setOpenGift}
         />

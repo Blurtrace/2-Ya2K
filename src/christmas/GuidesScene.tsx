@@ -55,14 +55,16 @@ type BubbleProps = {
   onNext?: () => void;
   /** Límite derecho del globo, para no chocar con el avatar flotante de la guía */
   maxRight?: number;
+  /** Límite izquierdo, para no quedar debajo de una ventana */
+  minLeft?: number;
 };
 
 /** Globo de diálogo amarillo de Windows 98, siempre dentro de la pantalla. */
-export const SpeechBubble = ({ speakerX, stage, width, name, text, onNext, maxRight = width - 8 }: BubbleProps) => {
+export const SpeechBubble = ({ speakerX, stage, width, name, text, onNext, maxRight = width - 8, minLeft = 8 }: BubbleProps) => {
   const { t } = useT();
   const bubbleWidth = Math.min(230, maxRight - 8);
   const center = speakerX + stage.actor.width / 2;
-  const left = Math.max(8, Math.min(maxRight - bubbleWidth, center - bubbleWidth / 2));
+  const left = Math.max(minLeft, Math.min(maxRight - bubbleWidth, center - bubbleWidth / 2));
 
   return (
     <div

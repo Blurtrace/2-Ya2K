@@ -11,6 +11,8 @@ import { GIFTS } from './giftsData';
 
 const IDLE_MS = 6000; // Sin tocar el árbol, los guías empiezan a animarla
 const HINT_MS = 5000;
+const SONGS_DELAY_MS = 900;
+const SONGS_MS = 8000;
 const SHAKE_COOLDOWN_MS = 380;
 
 type Hint = { speaker: CharacterType | 'all'; textKey: string };
@@ -19,8 +21,10 @@ const SHAKE_HINTS: Hint[] = [
   { speaker: 'tata', textKey: 'christmas.treeHint1' },
   { speaker: 'cooky', textKey: 'christmas.treeHint2' },
   { speaker: 'jandy', textKey: 'christmas.treeHint3' },
+  { speaker: 'jandy', textKey: 'christmas.newSongs' },
 ];
 const MORE_HINTS: Hint[] = [{ speaker: 'cooky', textKey: 'christmas.treeHintMore' }];
+const SONGS_HINT: Hint = { speaker: 'jandy', textKey: 'christmas.newSongs' };
 const OPEN_HINTS: Hint[] = [{ speaker: 'all', textKey: 'christmas.openEach' }];
 
 type TreeSceneProps = {
@@ -32,6 +36,8 @@ type TreeSceneProps = {
   width: number;
   /** Hay un regalo abierto en pantalla */
   paused: boolean;
+  /** Acaba de cerrarse el mensaje: Jandy cuenta que trajo canciones */
+  announceSongs: boolean;
   onShake: () => void;
   onOpenGift: (index: number) => void;
 };
@@ -45,6 +51,7 @@ export const TreeScene = ({
   treeRatio,
   width,
   paused,
+  announceSongs,
   onShake,
   onOpenGift,
 }: TreeSceneProps) => {
@@ -58,14 +65,26 @@ export const TreeScene = ({
   const hints = allFallen ? OPEN_HINTS : fallen > 0 ? MORE_HINTS : SHAKE_HINTS;
   const [hintIndex, setHintIndex] = useState(-1);
 
+  // El aviso de las canciones sale primero; las demás pistas esperan su turno
+  const [songsStep, setSongsStep] = useState<'waiting' | 'talking' | 'done'>(announceSongs ? 'waiting' : 'done');
+  useEffect(() => {
+    if (!announceSongs) return;
+    const timers = [
+      setTimeout(() => setSongsStep('talking'), SONGS_DELAY_MS),
+      setTimeout(() => setSongsStep('done'), SONGS_DELAY_MS + SONGS_MS),
+    ];
+    return () => timers.forEach(clearTimeout);
+  }, [announceSongs]);
+  const announcing = songsStep !== 'done';
+
   // "Abre cada uno" llega apenas cae el último regalo; el resto espera a que haya inactividad
   useEffect(() => {
     setHintIndex(-1);
-    if (paused || !pending) return;
+    if (paused || announcing || !pending) return;
     const firstDelay = allFallen && opened.length === 0 ? 900 : IDLE_MS;
     const timers = hints.map((_, index) => setTimeout(() => setHintIndex(index), firstDelay + index * HINT_MS));
     return () => timers.forEach(clearTimeout);
-  }, [paused, pending, allFallen, opened.length, fallen, hints]);
+  }, [paused, announcing, pending, allFallen, opened.length, fallen, hints]);
 
   // Las fotos se cargan antes de abrir la primera caja
   useEffect(() => {
@@ -85,7 +104,7 @@ export const TreeScene = ({
 
   const guides = getTreeGuides(width, stage, tree, treeRatio);
   const spots = getGiftSpots(width, stage, tree);
-  const hint = hintIndex >= 0 ? hints[hintIndex] : undefined;
+  const hint = songsStep === 'talking' ? SONGS_HINT : hintIndex >= 0 ? hints[hintIndex] : undefined;
   const speaks = (character: CharacterType) => hint?.speaker === character || hint?.speaker === 'all';
   const poseOf = (character: CharacterType, talking: PoseIndex): PoseIndex => (speaks(character) ? talking : 0);
 
@@ -107,7 +126,7 @@ export const TreeScene = ({
         />
       )}
 
-      {pending && (
+      {(pending || announcing) && (
         <>
           <Actor character="tata" pose={poseOf('tata', 3)} x={guides.tata} stage={stage} flipped={guides.flipped} />
           <Actor character="cooky" pose={poseOf('cooky', 2)} x={guides.cooky} stage={stage} flipped={guides.flipped} />
@@ -140,6 +159,7 @@ export const TreeScene = ({
           width={width}
           name={hint.speaker === 'all' ? 'TATA · COOKY · JANDY' : hint.speaker.toUpperCase()}
           text={t(hint.textKey)}
+          minLeft={!stage.compact && hint.speaker === 'jandy' ? guides.jandy + 24 : undefined}
           maxRight={stage.compact ? Math.min(...spots.map((spot) => spot.x)) - 4 : undefined}
         />
       )}
