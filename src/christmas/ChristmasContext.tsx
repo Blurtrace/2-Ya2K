@@ -40,6 +40,11 @@ export const ChristmasProvider = ({ children }: { children: ReactNode }) => {
     if (hydrated && (seen || discovered)) saveStarProgress({ seen, discovered, fallen, opened });
   }, [hydrated, seen, discovered, fallen, opened]);
 
+  // Pide al navegador que no borre estos datos al liberar espacio
+  useEffect(() => {
+    if (discovered) navigator.storage?.persist?.().catch(() => {});
+  }, [discovered]);
+
   const value = useMemo(() => ({ star, dispatchStar, inSeason }), [star, inSeason]);
   return <ChristmasContext.Provider value={value}>{children}</ChristmasContext.Provider>;
 };

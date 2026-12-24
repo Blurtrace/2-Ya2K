@@ -77,9 +77,9 @@ test('cada sacudida suelta un regalo y solo se abren al caer todos', () => {
   assert.equal(run(fresh, { type: 'SHAKE', from: 0 }), fresh);
 });
 
-test('repetir la escena devuelve los regalos al árbol', () => {
+test('repetir la escena conserva los regalos', () => {
   const replay = run(shakeAll(treeReady), { type: 'OPEN_GIFT', index: 0 }, { type: 'START' });
-  assert.deepEqual([replay.fallen, replay.opened], [0, []]);
+  assert.deepEqual([replay.fallen, replay.opened], [GIFT_COUNT, [0]]);
 });
 
 test('cada regalo tiene foto y dedicatoria en ambos idiomas', () => {
@@ -113,7 +113,9 @@ test('la persistencia tolera datos dañados o ausencia de localStorage', () => {
     const progress = { seen: true, discovered: true, fallen: 6, opened: [0, 4] };
     saveStarProgress(progress);
     assert.deepEqual(loadStarProgress(), progress);
-    saveStarProgress({ ...progress, fallen: 2, opened: [0, 4, 'x', 0] });
+    saveStarProgress({ seen: true, discovered: true, fallen: 0, opened: [2] }); // Pestaña con datos viejos
+    assert.deepEqual(loadStarProgress(), { ...progress, opened: [0, 4, 2] });
+    localStorage.setItem('ECOS_CHRISTMAS_STAR_V1', JSON.stringify({ ...progress, fallen: 2, opened: [0, 4, 'x', 0] }));
     assert.deepEqual(loadStarProgress().opened, [0]);
     data.forEach((_, key) => data.set(key, '{roto'));
     assert.deepEqual(loadStarProgress(), none);

@@ -22,9 +22,17 @@ export const loadStarProgress = (): StarProgress => {
   }
 };
 
+/** El progreso solo avanza: otra pestaña con datos viejos nunca borra regalos ya abiertos. */
 export const saveStarProgress = (progress: StarProgress): void => {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    const stored = loadStarProgress();
+    const merged: StarProgress = {
+      seen: stored.seen || progress.seen,
+      discovered: stored.discovered || progress.discovered,
+      fallen: Math.max(stored.fallen, progress.fallen),
+      opened: [...new Set([...stored.opened, ...progress.opened])],
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
   } catch {
     // Sin almacenamiento disponible, la experiencia funciona pero no se recuerda
   }

@@ -83,7 +83,7 @@ export const starReducer = (state: StarState, action: StarAction): StarState => 
 
     case 'START':
       return state.phase === 'idle' || state.phase === 'completed' || state.phase === 'star_discovered'
-        ? { ...enterPhase(state, 'space_transition'), fallen: 0, opened: [] } // Repetir apaga el árbol otra vez
+        ? enterPhase(state, 'space_transition') // Repetir la escena conserva los regalos
         : state;
 
     case 'ADVANCE': {
